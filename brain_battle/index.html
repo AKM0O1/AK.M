@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brain Battle</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <div class="logo">🧠 Brain Battle</div>
+            <div class="stats-header">
+                <div class="streak-counter" id="streak-counter">🔥 0</div>
+            </div>
+            <nav>
+                <button class="nav-btn active" data-target="dashboard">Dashboard</button>
+            </nav>
+        </header>
+
+        <main>
+            <!-- Dashboard View -->
+            <section id="dashboard" class="view active">
+                <div class="welcome-banner">
+                    <h1>Daily Challenges</h1>
+                    <p>Train your brain and keep your streak alive.</p>
+                </div>
+                <div class="games-grid">
+                    <div class="game-card" data-game="chess">
+                        <div class="game-icon">♟️</div>
+                        <h3>Chess</h3>
+                        <p>Play Local 2-Player or vs Computer.</p>
+                        <button class="play-btn">Play</button>
+                    </div>
+                    <div class="game-card" data-game="memory">
+                        <div class="game-icon">🃏</div>
+                        <h3>Memory Match</h3>
+                        <p>Test your short-term memory.</p>
+                        <button class="play-btn">Play</button>
+                    </div>
+                    <div class="game-card" data-game="reaction">
+                        <div class="game-icon">⚡</div>
+                        <h3>Reaction Time</h3>
+                        <p>How fast are your reflexes?</p>
+                        <button class="play-btn">Play</button>
+                    </div>
+                    <div class="game-card" data-game="typing">
+                        <div class="game-icon">⌨️</div>
+                        <h3>Speed Typing</h3>
+                        <p>Words per minute challenge.</p>
+                        <button class="play-btn">Play</button>
+                    </div>
+                    <div class="game-card" data-game="pattern">
+                        <div class="game-icon">🧩</div>
+                        <h3>Pattern Recall</h3>
+                        <p>Remember and repeat the visual grid.</p>
+                        <button class="play-btn">Play</button>
+                    </div>
+                    <div class="game-card" data-game="sequence">
+                        <div class="game-icon">🔢</div>
+                        <h3>Number Sequence</h3>
+                        <p>Find the missing number.</p>
+                        <button class="play-btn">Play</button>
+                    </div>
+                    <div class="game-card" data-game="visual">
+                        <div class="game-icon">👁️</div>
+                        <h3>Visual IQ</h3>
+                        <p>Spot the odd one out.</p>
+                        <button class="play-btn">Play</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Game Arena -->
+            <section id="game-arena" class="view hidden">
+                <div class="game-header">
+                    <button id="back-to-dash" class="back-btn">← Back</button>
+                    <h2 id="current-game-title">Game Title</h2>
+                    <div></div>
+                </div>
+                <div class="difficulty-selector" id="difficulty-selector">
+                    <button class="diff-btn active" data-level="easy">Easy</button>
+                    <button class="diff-btn" data-level="medium">Medium</button>
+                    <button class="diff-btn" data-level="hard">Hard</button>
+                </div>
+                <div id="game-container">
+                    <!-- Specific game UI injected here -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Game Over Modal -->
+        <div id="game-over-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2>Challenge Complete!</h2>
+                <div class="modal-score" id="modal-final-msg">Good job!</div>
+                <button id="modal-play-again">Play Again</button>
+                <button id="modal-close">Return to Dashboard</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+    <script src="games/chess.js"></script>
+    <script src="games/memory.js"></script>
+    <script src="games/reaction.js"></script>
+    <script src="games/typing.js"></script>
+    <script src="games/pattern.js"></script>
+    <script src="games/sequence.js"></script>
+    <script src="games/visual.js"></script>
+</body>
+</html>
